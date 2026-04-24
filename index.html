@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday My Love ❤️</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            overflow-x: hidden;
+            font-family: 'Segoe UI', cursive;
+            background: linear-gradient(135deg, #f8cdda, #f5b7b1, #fad7a0);
+            min-height: 100vh;
+            text-align: center;
+            color: #4a235a;
+        }
+
+        .container {
+            padding: 30px;
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* Countdown Timer */
+        .countdown-section {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px auto;
+            max-width: 500px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .countdown-section h3 {
+            color: #c0392b;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .countdown-box {
+            background: linear-gradient(135deg, #c0392b, #e74c3c);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            min-width: 70px;
+            box-shadow: 0 4px 10px rgba(192, 57, 43, 0.3);
+        }
+
+        .countdown-box .number {
+            font-size: 28px;
+            font-weight: bold;
+            display: block;
+        }
+
+        .countdown-box .label {
+            font-size: 12px;
+            margin-top: 5px;
+            text-transform: uppercase;
+        }
+
+        /* Music Player */
+        .music-player {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px auto;
+            max-width: 500px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .music-player h3 {
+            color: #c0392b;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .player-controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-control {
+            padding: 10px 20px;
+            border: none;
+            background: #c0392b;
+            color: white;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-control:hover {
+            background: #a93226;
+            transform: scale(1.05);
+        }
+
+        .btn-control:active {
+            transform: scale(0.95);
+        }
+
+        audio {
+            width: 100%;
+            margin-top: 15px;
+            border-radius: 8px;
+        }
+
+        .song-title {
+            font-size: 14px;
+            color: #666;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        /* Photo Gallery */
+        .gallery-section {
+            margin: 30px auto;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .gallery-section h3 {
+            color: #c0392b;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        .gallery-container {
+            display: flex;
+            overflow-x: auto;
+            gap: 15px;
+            padding: 10px;
+            scroll-behavior: smooth;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .gallery-item {
+            flex: 0 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-item img {
+            width: 250px;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .gallery-item img:hover {
+            transform: scale(1.05) rotate(-2deg);
+        }
+
+        .gallery-nav {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        .gallery-btn {
+            padding: 8px 15px;
+            border: none;
+            background: #c0392b;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-btn:hover {
+            background: #a93226;
+        }
+
+        /* Main Content */
+        .message {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px auto;
+            max-width: 700px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .message p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #4a235a;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 25px auto;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            background: #c0392b;
+            color: white;
+            font-size: 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(192, 57, 43, 0.3);
+        }
+
+        .btn:hover {
+            background: #a93226;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(192, 57, 43, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        /* Falling Hearts */
+        .heart {
+            position: fixed;
+            top: -10px;
+            color: red;
+            font-size: 20px;
+            animation: fall linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            pointer-events: none;
+            animation: confetti-fall linear forwards;
+            z-index: 20;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Popup */
+        .popup {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            z-index: 15;
+            max-width: 500px;
+            animation: popupAppear 0.4s ease;
+        }
+
+        @keyframes popupAppear {
+            from {
+                transform: translate(-50%, -50%) scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+        }
+
+        .popup h2 {
+            color: #c0392b;
+            margin-bottom: 15px;
+            font-size: 28px;
+        }
+
+        .popup p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #4a235a;
+            margin-bottom: 20px;
+        }
+
+        .close-btn {
+            padding: 10px 20px;
+            border: none;
+            background: #c0392b;
+            color: white;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            background: #a93226;
+        }
+
+        /* Overlay */
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.4);
+            z-index: 12;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        /* Lightbox for Gallery */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.9);
+            z-index: 25;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+        }
+
+        .lightbox img {
+            max-width: 100%;
+            max-height: 90vh;
+            border-radius: 10px;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+            background: rgba(0,0,0,0.5);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+
+        .lightbox-close:hover {
+            background: rgba(0,0,0,0.8);
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+            box-sizing: border-box;
+        }
+
+        .lightbox-nav button {
+            background: rgba(0,0,0,0.5);
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            font-size: 20px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .lightbox-nav button:hover {
+            background: rgba(0,0,0,0.8);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 32px;
+            }
+
+            .gallery-item img {
+                width: 200px;
+                height: 200px;
+            }
+
+            .countdown-box {
+                min-width: 60px;
+                padding: 10px 15px;
+            }
+
+            .countdown-box .number {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🎉 Happy Birthday My Love ❤️ 🎉</h1>
+
+    <!-- Countdown Timer -->
+    <div class="countdown-section">
+        <h3>Time Since Your Birth ⏳</h3>
+        <div class="countdown" id="countdown">
+            <div class="countdown-box">
+                <span class="number" id="years">0</span>
+                <span class="label">Years</span>
+            </div>
+            <div class="countdown-box">
+                <span class="number" id="days">0</span>
+                <span class="label">Days</span>
+            </div>
+            <div class="countdown-box">
+                <span class="number" id="hours">0</span>
+                <span class="label">Hours</span>
+            </div>
+            <div class="countdown-box">
+                <span class="number" id="minutes">0</span>
+                <span class="label">Minutes</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Photo Gallery -->
+    <div class="gallery-section">
+        <h3>📸 Our Memories Together</h3>
+        <div class="gallery-container" id="gallery">
+            <!-- Gallery items will be dynamically added here -->
+        </div>
+        <div class="gallery-nav">
+            <button class="gallery-btn" onclick="scrollGallery(-1)">← Previous</button>
+            <button class="gallery-btn" onclick="scrollGallery(1)">Next →</button>
+        </div>
+    </div>
+
+    <!-- Music Player -->
+    <div class="music-player">
+        <h3>🎵 Our Song</h3>
+        <div class="player-controls">
+            <button class="btn-control" onclick="toggleSong()">▶️ Play/Pause</button>
+            <button class="btn-control" onclick="stopSong()">⏹️ Stop</button>
+            <button class="btn-control" onclick="document.getElementById('song').currentTime = 0">🔄 Restart</button>
+        </div>
+        <audio id="song" src="sunshine.mp3">
+            Your browser does not support the audio element.
+        </audio>
+        <div class="song-title">🎼 "Sunshine" - Our Special Song</div>
+    </div>
+
+    <!-- Love Message -->
+    <div class="message">
+        <p>
+            My love,<br><br>
+            You are my sunshine, my happiness, and my greatest blessing. 🌞  
+            <br>Every moment with you feels magical and full of love.  
+            <br><br>
+            Thank you for being my strength, my smile, and my forever.  
+            <br><br>
+            I love you more than words can ever express. ❤️  
+            <br><br>
+            Forever yours 💕
+        </p>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+        <button class="btn" onclick="showPopup()">🎁 Click for a Surprise</button>
+        <button class="btn" onclick="triggerConfetti()">🎊 Celebrate!</button>
+    </div>
+</div>
+
+<!-- Popup -->
+<div class="overlay" id="overlay" onclick="closePopup()"></div>
+<div class="popup" id="popup">
+    <h2>Surprise ❤️</h2>
+    <p>
+        You are the best thing that ever happened to me.  
+        <br><br>
+        I am so lucky to have you in my life.  
+        <br><br>
+        Happy Birthday once again, my love! 💖
+        <br><br>
+        Thank you for filling every day with joy and love.
+    </p>
+    <button class="close-btn" onclick="closePopup()">Close</button>
+</div>
+
+<!-- Lightbox for Gallery -->
+<div class="lightbox" id="lightbox">
+    <div class="lightbox-content">
+        <img id="lightbox-img" src="" alt="Full view">
+        <div class="lightbox-nav">
+            <button onclick="previousLightboxImage()">❮</button>
+            <button onclick="nextLightboxImage()">❯</button>
+        </div>
+        <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+    </div>
+</div>
+
+<script>
+    // Sample gallery images - replace with your actual image URLs
+    const galleryImages = [
+        { src: 'your_photo1.jpg', alt: 'Us Together' },
+        { src: 'your_photo2.jpg', alt: 'Our Moment' },
+        { src: 'your_photo3.jpg', alt: 'Sweet Memory' },
+        { src: 'your_photo4.jpg', alt: 'Happy Times' },
+        { src: 'your_photo5.jpg', alt: 'Forever' }
+    ];
+
+    let currentLightboxIndex = 0;
+
+    // Initialize Gallery
+    function initGallery() {
+        const gallery = document.getElementById('gallery');
+        galleryImages.forEach((image, index) => {
+            const item = document.createElement('div');
+            item.className = 'gallery-item';
+            item.innerHTML = `<img src="${image.src}" alt="${image.alt}" onclick="openLightbox(${index})">`;
+            gallery.appendChild(item);
+        });
+    }
+
+    // Gallery Functions
+    function scrollGallery(direction) {
+        const gallery = document.getElementById('gallery');
+        gallery.scrollBy({ left: direction * 270, behavior: 'smooth' });
+    }
+
+    function openLightbox(index) {
+        currentLightboxIndex = index;
+        document.getElementById('lightbox-img').src = galleryImages[index].src;
+        document.getElementById('lightbox').classList.add('active');
+    }
+
+    function closeLightbox() {
+        document.getElementById('lightbox').classList.remove('active');
+    }
+
+    function nextLightboxImage() {
+        currentLightboxIndex = (currentLightboxIndex + 1) % galleryImages.length;
+        document.getElementById('lightbox-img').src = galleryImages[currentLightboxIndex].src;
+    }
+
+    function previousLightboxImage() {
+        currentLightboxIndex = (currentLightboxIndex - 1 + galleryImages.length) % galleryImages.length;
+        document.getElementById('lightbox-img').src = galleryImages[currentLightboxIndex].src;
+    }
+
+    // Music Player Functions
+    function toggleSong() {
+        const song = document.getElementById('song');
+        if (song.paused) {
+            song.play();
+        } else {
+            song.pause();
+        }
+    }
+
+    function stopSong() {
+        const song = document.getElementById('song');
+        song.pause();
+        song.currentTime = 0;
+    }
+
+    // Popup Functions
+    function showPopup() {
+        document.getElementById('popup').style.display = 'block';
+        document.getElementById('overlay').classList.add('active');
+        triggerConfetti();
+    }
+
+    function closePopup() {
+        document.getElementById('popup').style.display = 'none';
+        document.getElementById('overlay').classList.remove('active');
+    }
+
+    // Confetti Effect
+    function createConfetti() {
+        const colors = ['#ff6b6b', '#ff8e72', '#ffd93d', '#ff69b4', '#ff1493', '#ff69b4'];
+        const shapes = ['🎉', '🎊', '💕', '❤️', '✨', '⭐'];
+        
+        for (let i = 0; i < 50; i++) {
+            const confetti = document.createElement('div');
+            confetti.classList.add('confetti');
+            confetti.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+            confetti.style.left = Math.random() * 100 + 'vw';
+            confetti.style.fontSize = (20 + Math.random() * 20) + 'px';
+            confetti.style.animationDuration = (2 + Math.random() * 1) + 's';
+            confetti.style.animationDelay = Math.random() * 0.5 + 's';
+            document.body.appendChild(confetti);
+
+            setTimeout(() => {
+                confetti.remove();
+            }, 3500);
+        }
+    }
+
+    function triggerConfetti() {
+        createConfetti();
+    }
+
+    // Falling Hearts
+    function createHearts() {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.innerHTML = '❤️';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = (2 + Math.random() * 3) + 's';
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 5500);
+    }
+
+    setInterval(createHearts, 300);
+
+    // Countdown Timer (from birth date)
+    function updateCountdown() {
+        // Replace with actual birth date (YYYY-MM-DD)
+        const birthDate = new Date('2000-04-24T00:00:00').getTime();
+        const now = new Date().getTime();
+        const difference = now - birthDate;
+
+        const years = Math.floor(difference / (1000 * 60 * 60 * 24 * 365.25));
+        const days = Math.floor((difference / (1000 * 60 * 60 * 24)) % 365.25);
+        const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((difference / (1000 * 60)) % 60);
+
+        document.getElementById('years').textContent = years;
+        document.getElementById('days').textContent = days;
+        document.getElementById('hours').textContent = hours;
+        document.getElementById('minutes').textContent = minutes;
+    }
+
+    // Keyboard navigation for lightbox
+    document.addEventListener('keydown', function(event) {
+        if (document.getElementById('lightbox').classList.contains('active')) {
+            if (event.key === 'ArrowRight') nextLightboxImage();
+            if (event.key === 'ArrowLeft') previousLightboxImage();
+            if (event.key === 'Escape') closeLightbox();
+        }
+    });
+
+    // Initialize
+    window.addEventListener('load', function() {
+        initGallery();
+        updateCountdown();
+        setInterval(updateCountdown, 60000); // Update every minute
+    });
+</script>
+
+</body>
+</html>
